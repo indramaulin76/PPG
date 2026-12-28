@@ -11,7 +11,7 @@ const props = defineProps({
     },
     labels: {
         type: Array,
-        default: () => ['BALITA', 'ANAK', 'REMAJA', 'PEMUDA', 'DEWASA', 'LANSIA'],
+        default: () => ['BALITA', 'CABERAWIT', 'REMAJA', 'MUMI', 'DEWASA', 'LANSIA'],
     },
 });
 

@@ -59,6 +59,12 @@ const filteredKelompoks = computed(() => {
     return props.kelompoks.filter(k => k.desa_id == form.desa_id);
 });
 
+watch(() => form.desa_id, () => {
+    if (form.kelompok_id && !filteredKelompoks.value.some(kelompok => kelompok.id == form.kelompok_id)) {
+        form.kelompok_id = '';
+    }
+});
+
 const openCreateModal = () => {
     form.reset();
     
@@ -138,7 +144,7 @@ const formatRole = (role) => {
                 <h2 class="font-semibold text-lg sm:text-xl text-gray-800 leading-tight">
                     Kelola Admin
                 </h2>
-                <Button type="button" variant="primary" @click="openCreateModal" v-if="isSuperAdmin">
+                <Button type="button" variant="primary" @click="openCreateModal" v-if="isSuperAdmin || isAdminDesa">
                     + Tambah Admin
                 </Button>
             </div>
@@ -242,13 +248,14 @@ const formatRole = (role) => {
 
                 <form @submit.prevent="showCreateModal ? submitCreate() : submitEdit()">
                     <div class="space-y-4">
-                        <!-- Name & Email -->
+                        <!-- Name & Username -->
                         <Input label="Nama Lengkap" v-model="form.name" type="text" required :error="form.errors.name" />
 
                         <Input label="Username" v-model="form.username" type="text" required :error="form.errors.username" />
 
                         <!-- Role Selection -->
                         <Select
+                            v-if="showCreateModal"
                             label="Role Admin"
                             v-model="form.role"
                             :options="allowedRoles.map(role => ({ value: role, label: formatRole(role) }))"

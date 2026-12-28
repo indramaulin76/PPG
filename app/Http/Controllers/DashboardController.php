@@ -55,9 +55,9 @@ class DashboardController extends Controller
         $ageDistribution = (clone $jamaahQuery)->selectRaw('
             CASE 
                 WHEN TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()) <= 5 THEN "BALITA"
-                WHEN TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()) <= 12 THEN "ANAK"
+                WHEN TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()) <= 12 THEN "CABERAWIT"
                 WHEN TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()) <= 17 THEN "REMAJA"
-                WHEN TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()) <= 40 THEN "PEMUDA"
+                WHEN TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()) <= 40 THEN "MUMI"
                 WHEN TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()) <= 60 THEN "DEWASA"
                 WHEN tgl_lahir IS NOT NULL THEN "LANSIA"
                 ELSE "TIDAK_DIKETAHUI"
@@ -68,11 +68,33 @@ class DashboardController extends Controller
             ->toArray();
 
         // Marital status distribution (scoped)
-        $maritalDistribution = (clone $jamaahQuery)->select('status_pernikahan', DB::raw('count(*) as total'))
+        $maritalCounts = (clone $jamaahQuery)->select('status_pernikahan', DB::raw('count(*) as total'))
             ->whereNotNull('status_pernikahan')
             ->groupBy('status_pernikahan')
             ->pluck('total', 'status_pernikahan')
             ->toArray();
+        $maritalDistribution = array_replace(
+            array_fill_keys(Jamaah::STATUS_PERNIKAHAN, 0),
+            $maritalCounts
+        );
+
+        $mumi30BelumQuery = (clone $jamaahQuery)
+            ->where('status_pernikahan', 'BELUM')
+            ->whereNotNull('tgl_lahir')
+            ->whereRaw('TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()) = ?', [30]);
+        $mumi30BelumCount = (clone $mumi30BelumQuery)->count();
+        $mumi30BelumItems = (clone $mumi30BelumQuery)
+            ->with(['kelompok.desa'])
+            ->orderBy('nama_lengkap')
+            ->take(10)
+            ->get()
+            ->map(fn ($jamaah) => [
+                'id' => $jamaah->id,
+                'nama_lengkap' => $jamaah->nama_lengkap,
+                'jenis_kelamin' => $jamaah->jenis_kelamin,
+                'kelompok' => $jamaah->kelompok?->nama_kelompok,
+                'desa' => $jamaah->kelompok?->desa?->nama_desa,
+            ]);
 
         // Recent data (5 terbaru, scoped)
         $recentJamaah = (clone $jamaahQuery)->with(['kelompok.desa'])
@@ -107,6 +129,12 @@ class DashboardController extends Controller
             ],
             'ageDistribution' => $ageDistribution,
             'maritalDistribution' => $maritalDistribution,
+            'notifications' => [
+                'mumi30Belum' => [
+                    'count' => $mumi30BelumCount,
+                    'items' => $mumi30BelumItems,
+                ],
+            ],
             'recentJamaah' => $recentJamaah,
         ]);
     }

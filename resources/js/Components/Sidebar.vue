@@ -89,6 +89,13 @@ const { user, isSuperAdmin, isAdminDesa, isDeveloper } = useAuth();
                             </svg>
                             Data Jamaah
                         </Link>
+
+                        <Link :href="route('keluarga.index')" :class="isActive('keluarga') ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 group" @click="$emit('close')">
+                            <svg class="w-5 h-5 mr-3 transition-colors" :class="isActive('keluarga') ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-500'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                            Data Keluarga
+                        </Link>
                     </div>
                 </div>
 
@@ -144,6 +151,13 @@ const { user, isSuperAdmin, isAdminDesa, isDeveloper } = useAuth();
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                             </svg>
                               Import Data
+                        </Link>
+
+                        <Link :href="route('share-link.index')" :class="isActive('share-link') ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 group" @click="$emit('close')">
+                            <svg class="w-5 h-5 mr-3 transition-colors" :class="isActive('share-link') ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-500'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                            </svg>
+                            Tautan Isi Data
                         </Link>
 
                         <Link :href="route('laporan.index')" :class="isActive('laporan') ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 group" @click="$emit('close')">

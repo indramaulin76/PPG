@@ -4,7 +4,10 @@ use App\Http\Controllers\AdminManagementController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\JamaahController;
+use App\Http\Controllers\KeluargaController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicFormController;
+use App\Http\Controllers\ShareLinkController;
 use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +26,16 @@ Route::middleware(['auth'])->group(function () {
 
     // Jamaah CRUD - all admin levels can access
     Route::resource('jamaah', JamaahController::class);
+
+    // Keluarga Management
+    Route::resource('keluarga', KeluargaController::class);
+
+    // Share Link Management
+    Route::get('/share-link', [ShareLinkController::class, 'index'])->name('share-link.index');
+    Route::get('/share-link/create', [ShareLinkController::class, 'create'])->name('share-link.create');
+    Route::post('/share-link', [ShareLinkController::class, 'store'])->name('share-link.store');
+    Route::put('/share-link/{shareLink}/toggle', [ShareLinkController::class, 'toggle'])->name('share-link.toggle');
+    Route::delete('/share-link/{shareLink}', [ShareLinkController::class, 'destroy'])->name('share-link.destroy');
 
     // Wilayah Management
     Route::prefix('wilayah')->name('wilayah.')->group(function () {
@@ -53,8 +66,11 @@ Route::middleware(['auth'])->group(function () {
         Route::put('/admin/{admin}', [AdminManagementController::class, 'update'])->name('admin.update');
     });
 
-    Route::middleware(['role:super_admin,developer'])->group(function () {
+    Route::middleware(['role:super_admin,developer,admin_desa'])->group(function () {
         Route::post('/admin', [AdminManagementController::class, 'store'])->name('admin.store');
+    });
+
+    Route::middleware(['role:super_admin,developer'])->group(function () {
         Route::delete('/admin/{admin}', [AdminManagementController::class, 'destroy'])->name('admin.destroy');
     });
 
@@ -92,3 +108,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/export/laporan-desa', [ImportController::class, 'exportLaporanDesa'])->name('export.laporan-desa');
     });
 }); // End of auth middleware group
+
+// Public Form Routes (no auth required)
+Route::get('/form/{token}', [PublicFormController::class, 'show'])->name('public-form.show');
+Route::post('/form/{token}', [PublicFormController::class, 'store'])->name('public-form.store');

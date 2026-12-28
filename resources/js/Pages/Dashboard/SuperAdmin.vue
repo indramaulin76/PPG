@@ -2,6 +2,7 @@
 import AppLayout from '@/Layouts/AppLayout.vue';
 import StatsGrid from '@/Components/Dashboard/StatsGrid.vue';
 import DashboardCharts from '@/Components/Dashboard/DashboardCharts.vue';
+import Mumi30Notification from '@/Components/Dashboard/Mumi30Notification.vue';
 import RecentJamaahTable from '@/Components/Dashboard/RecentJamaahTable.vue';
 import { computed } from 'vue';
 
@@ -18,6 +19,7 @@ const props = defineProps({
     },
     ageDistribution: Object,
     maritalDistribution: Object,
+    notifications: Object,
     recentJamaah: Array,
 });
 
@@ -39,6 +41,8 @@ const statCards = computed(() => [
 
         <div class="space-y-6 sm:space-y-8">
             <StatsGrid :cards="statCards" />
+
+            <Mumi30Notification :notification="props.notifications?.mumi30Belum" />
 
             <DashboardCharts
                 age-title="Sebaran Usia Global"

@@ -10,7 +10,13 @@ class Keluarga extends Model
         'no_kk',
         'alamat_rumah',
         'kepala_keluarga_id',
+        'kelompok_id',
     ];
+
+    public function kelompok()
+    {
+        return $this->belongsTo(Kelompok::class);
+    }
 
     /**
      * Relasi 1:N ke Jamaah

@@ -12,6 +12,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (! in_array(DB::connection()->getDriverName(), ['mysql', 'mariadb'], true)) {
+            throw new RuntimeException('This migration requires MySQL or MariaDB. Set DB_CONNECTION=mysql in .env before running migrations.');
+        }
+
         // ===== DEFENSIVE CLEANUP =====
         // Drop existing constraints and columns if they exist from previous failed attempts
         

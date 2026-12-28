@@ -37,6 +37,9 @@ class JamaahCSVExportService
             ->when($this->filters['kelompok_id'] ?? null, function ($query, $kelompokId) {
                 return $query->where('kelompok_id', $kelompokId);
             })
+            ->when($this->filters['keluarga_id'] ?? null, function ($query, $keluargaId) {
+                return $query->where('keluarga_id', $keluargaId);
+            })
             ->when($this->filters['jenis_kelamin'] ?? null, function ($query, $gender) {
                 return $query->where('jenis_kelamin', $gender);
             })
@@ -74,7 +77,6 @@ class JamaahCSVExportService
             'TEMPAT LAHIR',
             'TANGGAL LAHIR',
             'JENIS KELAMIN',
-            'GOLONGAN DARAH',
             'UMUR',
             'KELAS GENERUS',
             'STATUS PERNIKAHAN',
@@ -83,8 +85,10 @@ class JamaahCSVExportService
             'PEKERJAAN',
             'DEWAN GURU',
             'PENDIDIKAN TERAKHIR',
+            'PENDIDIKAN/AKTIVITAS',
             'KBM YANG DIMINATI',
             'NO TELEPON',
+            'GOLONGAN DARAH',
         ];
     }
 
@@ -101,7 +105,6 @@ class JamaahCSVExportService
                 $this->escapeCSV($jamaah->tempat_lahir ?? ''),
                 $jamaah->tgl_lahir ?? '',
                 $jamaah->jenis_kelamin,
-                $this->escapeCSV($jamaah->golongan_darah ?? ''),
                 $jamaah->age ?? '',
                 $this->escapeCSV($jamaah->kelas_generus ?? ''),
                 $jamaah->status_pernikahan,
@@ -110,8 +113,10 @@ class JamaahCSVExportService
                 $this->escapeCSV($jamaah->pekerjaan ?? ''),
                 $this->escapeCSV($jamaah->status_mubaligh ?? ''),
                 $this->escapeCSV($jamaah->pendidikan_terakhir ?? ''),
+                $this->escapeCSV($jamaah->pendidikan_aktivitas ?? ''),
                 $this->escapeCSV($jamaah->minat_kbm ?? ''),
                 $this->escapeCSV($jamaah->no_telepon ?? ''),
+                $this->escapeCSV($jamaah->golongan_darah ?? ''),
             ];
 
             $rows .= implode($this->delimiter, $row)."\n";

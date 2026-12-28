@@ -102,9 +102,10 @@ class JamaahExcelExportService
             'L' => 18,    // PEKERJAAN
             'M' => 15,    // DEWAN GURU
             'N' => 18,    // PENDIDIKAN TERAKHIR
-            'O' => 18,    // KBM YANG DIMINATI
-            'P' => 15,    // NO TELEPON
-            'Q' => 12,    // GOLONGAN DARAH
+            'O' => 24,    // PENDIDIKAN/AKTIVITAS
+            'P' => 18,    // KBM YANG DIMINATI
+            'Q' => 15,    // NO TELEPON
+            'R' => 12,    // GOLONGAN DARAH
         ];
 
         foreach ($widths as $column => $width) {
@@ -175,6 +176,9 @@ class JamaahExcelExportService
             ->when($this->filters['kelompok_id'] ?? null, function ($query, $kelompokId) {
                 return $query->where('kelompok_id', $kelompokId);
             })
+            ->when($this->filters['keluarga_id'] ?? null, function ($query, $keluargaId) {
+                return $query->where('keluarga_id', $keluargaId);
+            })
             ->when($this->filters['jenis_kelamin'] ?? null, function ($query, $gender) {
                 return $query->where('jenis_kelamin', $gender);
             })
@@ -220,6 +224,7 @@ class JamaahExcelExportService
             $jamaah->pekerjaan ?? '',
             $jamaah->status_mubaligh ?? '',
             $jamaah->pendidikan_terakhir ?? '',
+            $jamaah->pendidikan_aktivitas ?? '',
             $jamaah->minat_kbm ?? '',
             $jamaah->no_telepon ?? '',
             $jamaah->golongan_darah ?? '',
@@ -243,6 +248,7 @@ class JamaahExcelExportService
             'PEKERJAAN',
             'DEWAN GURU',
             'PENDIDIKAN TERAKHIR',
+            'PENDIDIKAN/AKTIVITAS',
             'KBM YANG DIMINATI',
             'NO TELEPON',
             'GOLONGAN DARAH',

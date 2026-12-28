@@ -23,7 +23,9 @@ class HandleInertiaRequests extends Middleware
      */
     public function version(Request $request): ?string
     {
-        return sha1(filemtime(public_path('build/manifest.json')));
+        $manifestPath = public_path('build/manifest.json');
+
+        return is_file($manifestPath) ? sha1((string) filemtime($manifestPath)) : null;
     }
 
     /**

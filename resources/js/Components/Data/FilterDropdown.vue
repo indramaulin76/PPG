@@ -15,6 +15,10 @@ const props = defineProps({
         type: Array,
         default: () => [],
     },
+    keluargas: {
+        type: Array,
+        default: () => [],
+    },
     dropdowns: {
         type: Object,
         default: () => ({}),
@@ -30,6 +34,7 @@ const emit = defineEmits(['update:modelValue', 'filter']);
 const filters = ref({
     desa_id: props.modelValue.desa_id || '',
     kelompok_id: props.modelValue.kelompok_id || '',
+    keluarga_id: props.modelValue.keluarga_id || '',
     jenis_kelamin: props.modelValue.jenis_kelamin || '',
     status_pernikahan: props.modelValue.status_pernikahan || '',
     kategori_usia: props.modelValue.kategori_usia || '',
@@ -44,9 +49,25 @@ const filteredKelompoks = computed(() => {
     return props.kelompoks.filter(k => k.desa_id == filters.value.desa_id);
 });
 
-// Watch desa change to reset kelompok
+const filteredKeluargas = computed(() => {
+    if (filters.value.kelompok_id) {
+        return props.keluargas.filter(k => k.kelompok_id == filters.value.kelompok_id);
+    }
+
+    if (filters.value.desa_id) {
+        return props.keluargas.filter(k => k.desa_id == filters.value.desa_id);
+    }
+
+    return props.keluargas;
+});
+
 watch(() => filters.value.desa_id, () => {
     filters.value.kelompok_id = '';
+    filters.value.keluarga_id = '';
+});
+
+watch(() => filters.value.kelompok_id, () => {
+    filters.value.keluarga_id = '';
 });
 
 const applyFilters = () => {
@@ -58,6 +79,7 @@ const clearFilters = () => {
     filters.value = {
         desa_id: '',
         kelompok_id: '',
+        keluarga_id: '',
         jenis_kelamin: '',
         status_pernikahan: '',
         kategori_usia: '',
@@ -88,9 +110,9 @@ const statusOptions = [
 
 const usiaOptions = [
     { value: 'BALITA', label: 'Balita' },
-    { value: 'ANAK', label: 'Anak' },
+    { value: 'CABERAWIT', label: 'Caberawit' },
     { value: 'REMAJA', label: 'Remaja' },
-    { value: 'PEMUDA', label: 'Pemuda' },
+    { value: 'MUMI', label: 'Mumi' },
     { value: 'DEWASA', label: 'Dewasa' },
     { value: 'LANSIA', label: 'Lansia' },
 ];
@@ -125,6 +147,14 @@ const usiaOptions = [
                 option-value="id"
                 option-label="nama_kelompok"
                 placeholder="Semua Kelompok"
+                class="w-full"
+            />
+            <Select
+                v-model="filters.keluarga_id"
+                :options="filteredKeluargas"
+                option-value="id"
+                option-label="label"
+                placeholder="Semua Keluarga"
                 class="w-full"
             />
             <Select

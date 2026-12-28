@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\JamaahStoreRequest;
 use App\Http\Requests\JamaahUpdateRequest;
 use App\Models\Desa;
+use App\Models\Keluarga;
 use App\Models\Jamaah;
 use App\Models\Kelompok;
 use Illuminate\Http\Request;
@@ -41,6 +42,11 @@ class JamaahController extends Controller
         // Filter by kelompok
         if ($request->filled('kelompok_id')) {
             $query->byKelompok($request->kelompok_id);
+        }
+
+        // Filter by family
+        if ($request->filled('keluarga_id')) {
+            $query->where('keluarga_id', $request->keluarga_id);
         }
 
         // Filter by gender
@@ -112,11 +118,31 @@ class JamaahController extends Controller
             default => collect(),
         };
 
+        $keluargasQuery = Keluarga::with('kelompok:id,desa_id,nama_kelompok')
+            ->whereNotNull('kelompok_id');
+
+        if ($user->isAdminDesa()) {
+            $keluargasQuery->whereHas('kelompok', fn ($q) => $q->where('desa_id', $user->desa_id));
+        } elseif ($user->isAdminKelompok()) {
+            $keluargasQuery->where('kelompok_id', $user->kelompok_id);
+        }
+
+        $keluargas = $keluargasQuery->orderBy('no_kk')
+            ->get(['id', 'no_kk', 'kelompok_id'])
+            ->map(fn ($keluarga) => [
+                'id' => $keluarga->id,
+                'no_kk' => $keluarga->no_kk,
+                'kelompok_id' => $keluarga->kelompok_id,
+                'desa_id' => $keluarga->kelompok?->desa_id,
+                'label' => $keluarga->no_kk.' ('.$keluarga->kelompok?->nama_kelompok.')',
+            ]);
+
         return Inertia::render('Jamaah/Index', [
             'jamaahs' => $jamaahs,
-            'filters' => $request->only(['search', 'desa_id', 'kelompok_id', 'jenis_kelamin', 'status_pernikahan', 'kategori_usia', 'kelas_generus', 'kategori_sodaqoh', 'status_mubaligh']),
+            'filters' => $request->only(['search', 'desa_id', 'kelompok_id', 'keluarga_id', 'jenis_kelamin', 'status_pernikahan', 'kategori_usia', 'kelas_generus', 'kategori_sodaqoh', 'status_mubaligh']),
             'desas' => $desas,
             'kelompoks' => $kelompoks,
+            'keluargas' => $keluargas,
             'dropdowns' => [
                 'kelas_generus' => Jamaah::KELAS_GENERUS,
                 'kategori_sodaqoh' => Jamaah::KATEGORI_SODAQOH,

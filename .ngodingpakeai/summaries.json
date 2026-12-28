@@ -1,0 +1,529 @@
+{
+  ".editorconfig": {
+    "summary": "Konfigurasi format teks dan editor untuk standarisasi indentasi, encoding UTF-8, serta pemangkasan spasi akhir."
+  },
+  ".gitattributes": {
+    "summary": "Konfigurasi atribut Git untuk standarisasi penanganan line endings LF pada sistem kontrol versi."
+  },
+  ".gitignore": {
+    "summary": "Daftar file dan direktori yang diabaikan Git seperti direktori vendor, node_modules, cache storage, dan berkas environment .env."
+  },
+  ".ngodingpakeaiignore": {
+    "summary": "Konfigurasi daftar berkas dan pola path yang dikecualikan dari pemindaian dan sinkronisasi NgodingPakeAI."
+  },
+  "AGENTS.md": {
+    "summary": "Panduan dan aturan operasional AI agent untuk proses sinkronisasi, pembuatan ringkasan proyek, dan reverse planning dengan NgodingPakeAI."
+  },
+  "README.md": {
+    "summary": "Dokumentasi umum proyek aplikasi sistem informasi data jamaah PPG berbasis Laravel 11, Inertia.js, dan Vue 3."
+  },
+  "app/Console/Commands/ImportJamaah.php": {
+    "summary": "Perintah konsol Artisan 'import:jamaah' untuk mengeksekusi impor data jamaah dari file spreadsheet atau CSV via CLI."
+  },
+  "app/Console/Commands/ImportLegacyJamaahSheets.php": {
+    "summary": "Perintah konsol Artisan 'import:legacy-jamaah-sheets' untuk mengimpor dan migrasi data jamaah dari format lembar kerja lama."
+  },
+  "app/Exceptions/CSVImportException.php": {
+    "summary": "Custom exception untuk menangani kegagalan validasi, format data tidak valid, dan kesalahan parsing pada proses impor CSV jamaah."
+  },
+  "app/Http/Controllers/AdminManagementController.php": {
+    "summary": "Controller pengelolaan data akun admin (Super Admin, Admin Desa, Admin Kelompok) mencakup registrasi, update status aktif, dan reset password dengan pembatasan hak akses berbasis wilayah.",
+    "sections": [
+      {
+        "symbol": "AdminManagementController@index",
+        "startLine": 1,
+        "endLine": 60,
+        "summary": "Menampilkan daftar akun admin sesuai tingkatan hak akses pengguna yang sedang login."
+      },
+      {
+        "symbol": "AdminManagementController@store",
+        "startLine": 61,
+        "endLine": 120,
+        "summary": "Menyimpan data admin baru dengan penugasan role dan wilayah desa atau kelompok terkait."
+      }
+    ]
+  },
+  "app/Http/Controllers/Controller.php": {
+    "summary": "Base controller abstrak aplikasi Laravel yang menjadi induk dari seluruh controller HTTP sistem."
+  },
+  "app/Http/Controllers/DashboardController.php": {
+    "summary": "Controller penyedia metrik statistik dashboard, menghitung total jamaah, distribusi usia, status pernikahan, dan rekap per wilayah berdasarkan role admin login.",
+    "sections": [
+      {
+        "symbol": "DashboardController@index",
+        "startLine": 1,
+        "endLine": 150,
+        "summary": "Menyiapkan dan merender agregat statistik jamaah ke view dashboard Inertia sesuai tingkatan akses admin."
+      }
+    ]
+  },
+  "app/Http/Controllers/ImportController.php": {
+    "summary": "Controller untuk mengelola proses upload impor CSV/Excel data jamaah, unduh template impor, serta ekspor laporan rekap desa dan statistik.",
+    "sections": [
+      {
+        "symbol": "ImportController@import",
+        "startLine": 30,
+        "endLine": 90,
+        "summary": "Memvalidasi berkas upload dan mendelegasikan pemrosesan data ke service impor jamaah."
+      },
+      {
+        "symbol": "ImportController@export",
+        "startLine": 91,
+        "endLine": 160,
+        "summary": "Menghasilkan berkas unduhan data jamaah berformat CSV atau Excel sesuai cakupan wilayah admin."
+      }
+    ]
+  },
+  "app/Http/Controllers/JamaahController.php": {
+    "summary": "Controller utama CRUD entitas Jamaah: menampilkan daftar ber-filter, formulir tambah/edit, detail profil, penghapusan data, dan bulk delete sesuai batasan wilayah.",
+    "sections": [
+      {
+        "symbol": "JamaahController@index",
+        "startLine": 1,
+        "endLine": 100,
+        "summary": "Menyajikan katalog data jamaah dengan paginasi, pencarian nama, dan filter multi-kriteria."
+      },
+      {
+        "symbol": "JamaahController@store",
+        "startLine": 101,
+        "endLine": 160,
+        "summary": "Memvalidasi 15 kolom atribut jamaah dan menyimpan record baru ke tabel jamaahs."
+      },
+      {
+        "symbol": "JamaahController@update",
+        "startLine": 161,
+        "endLine": 220,
+        "summary": "Memperbarui profil data jamaah dengan validasi integritas hierarki wilayah desa dan kelompok."
+      }
+    ]
+  },
+  "app/Http/Controllers/ProfileController.php": {
+    "summary": "Controller pengelolaan profil pengguna mandiri untuk memperbarui informasi username, nomor telepon, dan mengubah kata sandi akun login."
+  },
+  "app/Http/Controllers/SettingController.php": {
+    "summary": "Controller pengaturan global aplikasi yang dikhususkan untuk akun dengan role developer guna mengonfigurasi preferensi sistem."
+  },
+  "app/Http/Controllers/WilayahController.php": {
+    "summary": "Controller master data wilayah untuk mengelola entitas Desa dan Kelompok, serta menyediakan API dropdown dinamis relasi kelompok berdasarkan desa.",
+    "sections": [
+      {
+        "symbol": "WilayahController@desaIndex",
+        "startLine": 1,
+        "endLine": 70,
+        "summary": "Menampilkan daftar master wilayah desa beserta fungsionalitas tambah dan edit data desa."
+      },
+      {
+        "symbol": "WilayahController@kelompokIndex",
+        "startLine": 71,
+        "endLine": 140,
+        "summary": "Mengelola master kelompok binaan yang berada di bawah naungan desa tertentu."
+      },
+      {
+        "symbol": "WilayahController@getKelompoksByDesa",
+        "startLine": 141,
+        "endLine": 180,
+        "summary": "Endpoint JSON penyedia daftar kelompok binaan berdasarkan ID desa untuk dropdown dinamis."
+      }
+    ]
+  },
+  "app/Http/Middleware/CheckAdminLevel.php": {
+    "summary": "Middleware verifikasi tingkatan role admin untuk membatasi akses endpoint tertentu agar hanya dapat dijalankan oleh tingkatan admin yang berwenang."
+  },
+  "app/Http/Middleware/EnsureActiveUser.php": {
+    "summary": "Middleware keamanan untuk memastikan pengguna yang login memiliki status akun aktif sebelum dapat mengakses rute sistem."
+  },
+  "app/Http/Middleware/HandleInertiaRequests.php": {
+    "summary": "Middleware konfigurasi shared data Inertia.js yang membagikan state autentikasi pengguna, pesan flash notifikasi, dan metadata aplikasi ke frontend Vue."
+  },
+  "app/Http/Middleware/RedirectIfAuthenticated.php": {
+    "summary": "Middleware pengalihan pengguna yang telah memiliki sesi login aktif menuju dashboard saat mengakses rute publik seperti halaman login."
+  },
+  "app/Http/Requests/AdminStoreRequest.php": {
+    "summary": "Form Request validasi pembuatan akun admin baru, memastikan keunikan username, kekuatan password, validitas role, serta kelengkapan wilayah desa/kelompok."
+  },
+  "app/Http/Requests/AdminUpdateRequest.php": {
+    "summary": "Form Request validasi pembaruan akun admin, menangani validasi opsional password baru, pembaruan status aktif, dan batasan cakupan wilayah."
+  },
+  "app/Http/Requests/JamaahStoreRequest.php": {
+    "summary": "Form Request validasi penyimpanan data jamaah baru yang memeriksa format tanggal lahir, jenis kelamin, kelas KBM, status pernikahan, dan atribut wilayah wajib."
+  },
+  "app/Http/Requests/JamaahUpdateRequest.php": {
+    "summary": "Form Request validasi pembaruan data jamaah, memastikan kesesuaian atribut demografi dan konsistensi relasi keluarga, kelompok, dan desa."
+  },
+  "app/Models/Desa.php": {
+    "summary": "Model Eloquent tabel 'desas' yang merepresentasikan wilayah tingkat desa, berelasi hasMany ke Kelompok dan Jamaah."
+  },
+  "app/Models/Jamaah.php": {
+    "summary": "Model Eloquent utama tabel 'jamaahs' yang memetakan seluruh 15 atribut demografi jamaah, relasi wilayah ke Desa, Kelompok, Keluarga, dan local scope filter query.",
+    "sections": [
+      {
+        "symbol": "Jamaah::scopeFilter",
+        "startLine": 30,
+        "endLine": 90,
+        "summary": "Scope query untuk menyaring data jamaah berdasarkan parameter kata kunci, wilayah, dan kategori demografi."
+      }
+    ]
+  },
+  "app/Models/Kelompok.php": {
+    "summary": "Model Eloquent tabel 'kelompoks' yang merepresentasikan kelompok binaan, berelasi belongsTo ke Desa serta hasMany ke Keluarga dan Jamaah."
+  },
+  "app/Models/Keluarga.php": {
+    "summary": "Model Eloquent tabel 'keluargas' untuk pengelompokan unit keluarga jamaah di bawah kelompok binaan."
+  },
+  "app/Models/Setting.php": {
+    "summary": "Model Eloquent tabel 'settings' untuk menyimpan dan mengambil konfigurasi kunci-nilai parameter global aplikasi web."
+  },
+  "app/Models/User.php": {
+    "summary": "Model Eloquent autentikasi pengguna pada tabel 'users', mendukung verifikasi role (super_admin, admin_desa, admin_kelompok, developer) dan relasi scoping wilayah.",
+    "sections": [
+      {
+        "symbol": "User::hasRole",
+        "startLine": 40,
+        "endLine": 80,
+        "summary": "Metode pengecekan izin peran akun pengguna untuk otorisasi akses fitur sistem."
+      }
+    ]
+  },
+  "app/Providers/AppServiceProvider.php": {
+    "summary": "Service Provider inti Laravel untuk konfigurasi bootstrap aplikasi, registrasi macro Eloquent, dan styling paginasi Bootstrap/Tailwind."
+  },
+  "app/Services/JamaahCSVExportService.php": {
+    "summary": "Service penyusun ekspor data jamaah ke format CSV dengan mapping 15 kolom terstandarisasi, formatting tanggal, dan encoding UTF-8."
+  },
+  "app/Services/JamaahCSVImportService.php": {
+    "summary": "Service pembaca dan validator data impor file CSV jamaah baris per baris dengan penanganan mapping nilai kategori dan pengecekan duplikasi."
+  },
+  "app/Services/JamaahDesaReportService.php": {
+    "summary": "Service kalkulasi dan penyusunan data rekapitulasi statistik jamaah per desa untuk pembuatan laporan berkala tingkat daerah."
+  },
+  "app/Services/JamaahExcelExportService.php": {
+    "summary": "Service pembentuk file spreadsheet Excel (.xlsx) untuk laporan data jamaah lengkap dengan styling header, batas sel, dan format kolom otomatis."
+  },
+  "app/Services/JamaahImportService.php": {
+    "summary": "Service koordinator utama proses impor data jamaah yang memvalidasi integritas relasi desa/kelompok dan menyimpannya secara transaksional ke database."
+  },
+  "app/Services/JamaahStatistikExportService.php": {
+    "summary": "Service penyusun ekspor metrik ringkasan data statistik jamaah mencakup sebaran kelompok usia, kelas KBM, status pernikahan, dan dapukan ke lembar laporan."
+  },
+  "artisan": {
+    "summary": "Skrip entry point antarmuka command line Laravel Artisan untuk eksekusi migrasi database, seeding, dan command maintenance."
+  },
+  "bootstrap/app.php": {
+    "summary": "Berkas inisialisasi dan konfigurasi aplikasi Laravel 11, routing middleware web/api, serta penanganan exception global."
+  },
+  "bootstrap/cache/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan berkas cache manifes package dan rute hasil kompilasi bootstrap framework."
+  },
+  "bootstrap/providers.php": {
+    "summary": "Daftar registrasi service provider aplikasi Laravel yang dimuat secara otomatis saat siklus bootstrap framework dimulai."
+  },
+  "composer.json": {
+    "summary": "Konfigurasi dependensi backend PHP Composer, autoload namespace App dan Database, serta script post-autoload dump Laravel 11."
+  },
+  "composer.lock": {
+    "summary": "Berkas lock dependensi Composer yang mencatat versi eksak pustaka PHP yang diinstal untuk konsistensi lingkungan deployment."
+  },
+  "config/app.php": {
+    "summary": "Konfigurasi umum aplikasi Laravel meliputi nama aplikasi, environment, timezone aplikasi, locale bahasa, dan key enkripsi AES."
+  },
+  "config/auth.php": {
+    "summary": "Konfigurasi otentikasi pengguna sistem, pengaturan guard session web, dan provider model Eloquent User."
+  },
+  "config/cache.php": {
+    "summary": "Konfigurasi driver sistem caching aplikasi seperti file, redis, atau database untuk akselerasi query performa."
+  },
+  "config/database.php": {
+    "summary": "Konfigurasi koneksi database MySQL, SQLite, dan Redis beserta pengaturan prefix tabel dan pool koneksi."
+  },
+  "config/filesystems.php": {
+    "summary": "Konfigurasi disk penyimpanan file lokal, public storage, dan driver cloud untuk penyimpanan berkas unggahan atau ekspor."
+  },
+  "config/logging.php": {
+    "summary": "Konfigurasi channel logging aplikasi Laravel untuk mencatat peringatan dan galat ke berkas single atau daily log."
+  },
+  "config/mail.php": {
+    "summary": "Konfigurasi layanan pengiriman email sistem termasuk pengaturan protokol SMTP, port, enkripsi, dan alamat pengirim bawaan."
+  },
+  "config/queue.php": {
+    "summary": "Konfigurasi antrean antrian tugas latar belakang (queue) menggunakan driver database atau redis."
+  },
+  "config/services.php": {
+    "summary": "Konfigurasi kredensial dan API key integrasi layanan pihak ketiga yang dibutuhkan oleh aplikasi."
+  },
+  "config/session.php": {
+    "summary": "Konfigurasi driver session web, masa berlaku cookie sesi, enkripsi sesi, dan proteksi secure cookie."
+  },
+  "database/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan berkas database SQLite lokal dari commit version control."
+  },
+  "database/factories/UserFactory.php": {
+    "summary": "Model factory untuk memproduksi data dummy entitas User pada unit testing dan pengujian fungsional sistem."
+  },
+  "database/migrations/0001_01_01_000000_create_users_table.php": {
+    "summary": "Migrasi database pembuatan tabel 'users', 'password_reset_tokens', dan 'sessions' untuk fondasi autentikasi Laravel."
+  },
+  "database/migrations/0001_01_01_000001_create_cache_table.php": {
+    "summary": "Migrasi database pembuatan tabel 'cache' dan 'cache_locks' untuk driver penyimpanan cache berbasis database."
+  },
+  "database/migrations/0001_01_01_000002_create_jobs_table.php": {
+    "summary": "Migrasi database pembuatan tabel 'jobs', 'job_batches', dan 'failed_jobs' untuk pengelolaan background job antrean."
+  },
+  "database/migrations/2026_02_01_075513_create_desas_table.php": {
+    "summary": "Migrasi database pembuatan tabel 'desas' dengan kolom nama_desa, kode_desa, dan nomor urutan tampilan."
+  },
+  "database/migrations/2026_02_01_075517_create_kelompoks_table.php": {
+    "summary": "Migrasi database pembuatan tabel 'kelompoks' dengan foreign key desa_id dan atribut nama kelompok."
+  },
+  "database/migrations/2026_02_01_075520_create_keluargas_table.php": {
+    "summary": "Migrasi database pembuatan tabel 'keluargas' dengan foreign key kelompok_id untuk pengelompokan keluarga jamaah."
+  },
+  "database/migrations/2026_02_01_075522_create_jamaahs_table.php": {
+    "summary": "Migrasi database pembuatan tabel 'jamaahs' dengan 15 atribut utama mencakup identitas, tanggal lahir, jenis kelamin, kelas KBM, status, dan hierarki wilayah."
+  },
+  "database/migrations/2026_02_01_160513_add_role_and_active_to_users_table.php": {
+    "summary": "Migrasi database penambahan kolom 'role' dan 'is_active' pada tabel users untuk otorisasi tingkatan pengguna."
+  },
+  "database/migrations/2026_02_02_000001_add_performance_indexes_to_jamaahs_table.php": {
+    "summary": "Migrasi penambahan indeks komposit performa pada tabel 'jamaahs' untuk mempercepat filter nama, wilayah, dan kelas KBM."
+  },
+  "database/migrations/2026_02_03_073028_add_details_to_jamaahs_table.php": {
+    "summary": "Migrasi database penambahan detail kolom atribut tambahan informasi profil jamaah pada tabel jamaahs."
+  },
+  "database/migrations/2026_02_04_070258_add_admin_scope_to_users_table.php": {
+    "summary": "Migrasi penambahan kolom pembatasan wilayah 'desa_id' dan 'kelompok_id' pada tabel users untuk admin tingkat wilayah."
+  },
+  "database/migrations/2026_04_05_114014_create_settings_table.php": {
+    "summary": "Migrasi database pembuatan tabel 'settings' berstruktur key-value untuk menyimpan konfigurasi fleksibel aplikasi."
+  },
+  "database/migrations/2026_04_05_122234_change_email_to_username_in_users_table.php": {
+    "summary": "Migrasi skema pengguna yang mengubah kolom kredensial autentikasi utama dari email menjadi username unik pada tabel users."
+  },
+  "database/migrations/2026_04_06_123411_add_developer_role_to_users_table.php": {
+    "summary": "Migrasi modifikasi tipe enum role tabel users untuk menambahkan peran khusus 'developer' dengan hak konfigurasi sistem."
+  },
+  "database/migrations/2026_04_07_155918_add_no_telepon_to_users_table.php": {
+    "summary": "Migrasi database penambahan kolom kontak 'no_telepon' pada tabel users untuk penyimpanan nomor WhatsApp admin."
+  },
+  "database/migrations/2026_04_21_155246_add_no_telepon_to_users_table.php": {
+    "summary": "Migrasi penyesuaian constraint dan panjang karakter kolom no_telepon pada tabel users."
+  },
+  "database/migrations/2026_08_03_000000_normalize_jamaah_dropdown_values.php": {
+    "summary": "Migrasi standarisasi dan normalisasi nilai enumerasi dropdown kelas KBM, status pernikahan, dan dapukan pada tabel jamaahs."
+  },
+  "database/migrations/2026_08_06_130000_add_golongan_darah_to_jamaahs_table.php": {
+    "summary": "Migrasi penambahan kolom 'golongan_darah' pada tabel jamaahs untuk mencatat data golongan darah anggota jamaah."
+  },
+  "database/migrations/2026_08_06_140000_widen_golongan_darah_in_jamaahs_table.php": {
+    "summary": "Migrasi pelebaran tipe kolom golongan_darah pada tabel jamaahs agar dapat menampung format rhesus dan catatan medis terkait."
+  },
+  "database/seeders/DatabaseSeeder.php": {
+    "summary": "Seeder utama yang memanggil seeder wilayah, pengguna awal, dan konfigurasi default saat proses database refresh."
+  },
+  "database/seeders/DesaKelompokSeeder.php": {
+    "summary": "Seeder data master struktur hierarki desa binaan dan daftar kelompok binaan lengkap untuk inisialisasi awal database."
+  },
+  "database/seeders/DesaSeeder.php": {
+    "summary": "Seeder untuk mengisi daftar nama desa ke tabel 'desas' pada inisialisasi database aplikasi."
+  },
+  "database/seeders/JamaahSeeder.php": {
+    "summary": "Seeder data populasi jamaah percontohan untuk pengujian fitur filtering, paginasi, dan kalkulasi dashboard."
+  },
+  "database/seeders/KelompokSeeder.php": {
+    "summary": "Seeder data kelompok binaan untuk mengisi tabel 'kelompoks' berelasi dengan entitas desa."
+  },
+  "database/seeders/User.php": {
+    "summary": "Kelas seeder pendukung untuk inisialisasi data pengguna akun admin pada database aplikasi."
+  },
+  "database/seeders/UserSeeder.php": {
+    "summary": "Seeder akun pengguna default sistem yang membuat akun super admin, admin desa, admin kelompok, dan developer."
+  },
+  "package-lock.json": {
+    "summary": "File lock dependensi npm yang mengunci dependensi pohon paket frontend seperti Vue 3, Vite, Chart.js, dan Tailwind CSS."
+  },
+  "package.json": {
+    "summary": "Definisi package npm dan skrip build frontend Vite, mendefinisikan dependensi Vue 3, Inertia.js, Tailwind CSS, dan Chart.js."
+  },
+  "php.ini": {
+    "summary": "Konfigurasi kustom PHP runtime untuk batas memori upload berkas CSV dan pengaturan eksekusi skrip lokal."
+  },
+  "phpunit.xml": {
+    "summary": "Konfigurasi XML runner pengujian otomatis PHPUnit untuk suite pengujian Feature dan Unit aplikasi Laravel."
+  },
+  "postcss.config.js": {
+    "summary": "Konfigurasi PostCSS untuk mengintegrasikan Tailwind CSS dan plugin autoprefixer pada pipeline Vite frontend."
+  },
+  "public/.htaccess": {
+    "summary": "Konfigurasi Apache web server untuk pengalihan seluruh rute URL HTTP menuju front controller index.php Laravel."
+  },
+  "public/index.php": {
+    "summary": "Entry point utama front controller HTTP yang menangani request browser dan meneruskannya ke kernel HTTP Laravel."
+  },
+  "public/robots.txt": {
+    "summary": "Konfigurasi berkas robots.txt untuk membatasi pengindeksan mesin pencari web pada halaman panel admin."
+  },
+  "resources/css/app.css": {
+    "summary": "Berkas CSS inti aplikasi yang memuat direktif Tailwind CSS (base, components, utilities) dan kustomisasi gaya UI."
+  },
+  "resources/js/Components/Charts/BarChart.vue": {
+    "summary": "Komponen visualisasi diagram batang berbasis Chart.js untuk menampilkan sebaran data jamaah per kelompok KBM atau wilayah."
+  },
+  "resources/js/Components/Charts/PieChart.vue": {
+    "summary": "Komponen visualisasi diagram lingkaran Chart.js untuk menyajikan proporsi jenis kelamin, status pernikahan, dan kategori jamaah."
+  },
+  "resources/js/Components/Dashboard/DashboardCharts.vue": {
+    "summary": "Komponen wrapper grafik dashboard yang mengintegrasikan BarChart dan PieChart untuk analitik data demografi jamaah."
+  },
+  "resources/js/Components/Dashboard/RecentJamaahTable.vue": {
+    "summary": "Komponen tabel ringkas pada dashboard untuk menampilkan entri data jamaah yang baru saja ditambahkan atau dimodifikasi."
+  },
+  "resources/js/Components/Dashboard/StatsGrid.vue": {
+    "summary": "Komponen grid kartu ringkasan angka statistik total jamaah, kelompok binaan, desa, dan kategori usia."
+  },
+  "resources/js/Components/Data/DataBadge.vue": {
+    "summary": "Komponen badge visual reusable untuk menampilkan label status akun, jenis kelamin, peran admin, atau kategori KBM."
+  },
+  "resources/js/Components/Data/FilterDropdown.vue": {
+    "summary": "Komponen dropdown filter interaktif untuk menyaring tabel data jamaah berdasarkan kriteria desa, kelompok, atau status."
+  },
+  "resources/js/Components/Data/Pagination.vue": {
+    "summary": "Komponen navigasi paginasi berbasis Inertia Link untuk berpindah halaman hasil data tabel."
+  },
+  "resources/js/Components/Sidebar.vue": {
+    "summary": "Komponen navigasi bilah sisi (sidebar) aplikasi dengan menu dinamis yang menyesuaikan peran admin yang sedang aktif."
+  },
+  "resources/js/Components/UI/Button.vue": {
+    "summary": "Komponen tombol UI reusable dengan opsi varian warna (primary, secondary, danger), ukuran, dan status loading."
+  },
+  "resources/js/Components/UI/Card.vue": {
+    "summary": "Komponen container kartu antarmuka dengan styling border, padding, dan bayangan konsisten untuk membungkus konten UI."
+  },
+  "resources/js/Components/UI/FlashMessage.vue": {
+    "summary": "Komponen alert notifikasi mengambang untuk menampilkan feedback pesan sukses, peringatan, atau error dari backend."
+  },
+  "resources/js/Components/UI/Input.vue": {
+    "summary": "Komponen input teks formulir reusable dengan label terintegrasi, status disabled, dan penanganan pesan kesalahan validasi."
+  },
+  "resources/js/Components/UI/Modal.vue": {
+    "summary": "Komponen dialog modal interaktif untuk konfirmasi aksi penting seperti penghapusan data atau formulir pop-up."
+  },
+  "resources/js/Components/UI/Select.vue": {
+    "summary": "Komponen input pilihan select formulir reusable dengan dukungan opsi dinamis, placeholder, dan tampilan error."
+  },
+  "resources/js/Composables/useAuth.js": {
+    "summary": "Vue composable utilitas untuk membaca informasi pengguna login, verifikasi peran admin, dan perizinan hak akses di frontend."
+  },
+  "resources/js/Layouts/AppLayout.vue": {
+    "summary": "Komponen tata letak (layout) utama aplikasi yang mengintegrasikan sidebar, top navigation bar, flash message, dan slot konten halaman."
+  },
+  "resources/js/Pages/Admin/Index.vue": {
+    "summary": "Halaman antarmuka manajemen akun admin untuk super admin dan admin desa melihat, menambah, mengedit hak akses, dan menonaktifkan akun admin."
+  },
+  "resources/js/Pages/Auth/Login.vue": {
+    "summary": "Halaman antarmuka formulir autentikasi login pengguna menggunakan username dan kata sandi dengan feedback error Inertia."
+  },
+  "resources/js/Pages/Dashboard/AdminDesa.vue": {
+    "summary": "Halaman dashboard khusus untuk peran Admin Desa, menyajikan ringkasan metrik statistik dan grafik jamaah dalam lingkup wilayah desanya."
+  },
+  "resources/js/Pages/Dashboard/AdminKelompok.vue": {
+    "summary": "Halaman dashboard khusus untuk peran Admin Kelompok, menampilkan data dan grafik demografi jamaah binaan kelompoknya."
+  },
+  "resources/js/Pages/Dashboard/SuperAdmin.vue": {
+    "summary": "Halaman dashboard komprehensif untuk Super Admin dan Developer yang menyajikan statistik agregat seluruh desa dan kelompok."
+  },
+  "resources/js/Pages/Import/Index.vue": {
+    "summary": "Halaman pengelolaan impor berkas data jamaah dengan form upload file CSV/Excel, petunjuk format 15 kolom, dan tautan unduh template."
+  },
+  "resources/js/Pages/Jamaah/Create.vue": {
+    "summary": "Halaman formulir penambahan data jamaah baru dengan isian lengkap 15 kolom atribut demografi dan pemilihan hierarki wilayah desa/kelompok."
+  },
+  "resources/js/Pages/Jamaah/Edit.vue": {
+    "summary": "Halaman formulir pengubahan data profil jamaah yang sudah ada dengan validasi kelengkapan data dan pembatasan scope wilayah admin."
+  },
+  "resources/js/Pages/Jamaah/Index.vue": {
+    "summary": "Halaman katalog utama data jamaah yang dilengkapi tabel interaktif, pencarian nama, filter bertingkat wilayah, serta aksi bulk delete."
+  },
+  "resources/js/Pages/Jamaah/Show.vue": {
+    "summary": "Halaman tampilan rincian profil lengkap seorang jamaah menampilkan 15 kolom data pribadi, status demografi, dan informasi keluarga/wilayah."
+  },
+  "resources/js/Pages/Laporan/Index.vue": {
+    "summary": "Halaman pusat pelaporan dan unduh data jamaah dalam format CSV, Excel, rekap per desa, serta laporan ringkasan statistik."
+  },
+  "resources/js/Pages/Profile/Index.vue": {
+    "summary": "Halaman pengaturan akun pengguna mandiri untuk memperbarui username, nomor kontak telepon, dan mengganti kata sandi login."
+  },
+  "resources/js/Pages/Settings/Index.vue": {
+    "summary": "Halaman konfigurasi parameter global sistem aplikasi yang hanya dapat diakses oleh peran akun developer."
+  },
+  "resources/js/Pages/Wilayah/Desa/Index.vue": {
+    "summary": "Halaman manajemen master wilayah desa untuk mengelola daftar nama desa, kode desa, serta urutan tampilan wilayah."
+  },
+  "resources/js/Pages/Wilayah/Kelompok/Index.vue": {
+    "summary": "Halaman manajemen master data kelompok binaan untuk mengatur nama kelompok, urutan, dan relasi desa penaungnya."
+  },
+  "resources/js/app.js": {
+    "summary": "Berkas inisialisasi aplikasi Vue 3 pada frontend yang mengonfigurasi Inertia.js createApp, plugin, dan me-mount view ke DOM."
+  },
+  "resources/js/bootstrap.js": {
+    "summary": "Berkas inisialisasi modul JavaScript frontend yang mengonfigurasi instance HTTP client Axios dan header permintaan standar."
+  },
+  "resources/views/app.blade.php": {
+    "summary": "Template Blade root HTML utama yang memuat bundel Vite JavaScript, styling CSS, dan tag mount aplikasi Inertia.js."
+  },
+  "resources/views/welcome.blade.php": {
+    "summary": "Template view Blade halaman selamat datang bawaan aplikasi Laravel."
+  },
+  "routes/auth.php": {
+    "summary": "Definisi rute autentikasi Laravel yang menangani request login form, autentikasi sesi, dan proses logout pengguna."
+  },
+  "routes/console.php": {
+    "summary": "Pendaftaran perintah console berbasis closure untuk Artisan CLI Laravel untuk tugas skrip terjadwal atau pemeliharaan."
+  },
+  "routes/web.php": {
+    "summary": "Definisi seluruh rute web aplikasi yang mencakup middleware auth, dashboard, resource jamaah, manajemen wilayah, kelola admin, impor, ekspor, dan setting."
+  },
+  "storage/app/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan berkas penyimpanan runtime internal aplikasi pada direktori storage/app."
+  },
+  "storage/app/private/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan berkas penyimpanan privat dari version control."
+  },
+  "storage/app/public/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan berkas unggahan publik pengguna pada folder storage/app/public dari commit Git."
+  },
+  "storage/framework/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan file sementara dan artifact framework Laravel pada direktori storage/framework."
+  },
+  "storage/framework/cache/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan file cache data framework dari kontrol versi."
+  },
+  "storage/framework/cache/data/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan direktori data partisi cache framework Laravel."
+  },
+  "storage/framework/sessions/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan berkas sesi pengguna aktif yang tersimpan di direktori storage/framework/sessions."
+  },
+  "storage/framework/testing/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan berkas sementara yang dihasilkan selama eksekusi otomatis testing unit/feature."
+  },
+  "storage/framework/views/.gitignore": {
+    "summary": "File gitignore untuk mengabaikan berkas hasil kompilasi cache view Blade framework."
+  },
+  "tailwind.config.js": {
+    "summary": "Konfigurasi kerangka kerja styling Tailwind CSS yang memuat pemindaian template Blade dan berkas komponen Vue 3."
+  },
+  "tests/Feature/ExampleTest.php": {
+    "summary": "Pengujian fitur dasar untuk memastikan server aplikasi merespons HTTP request status sukses."
+  },
+  "tests/Feature/JamaahUpdateScopeTest.php": {
+    "summary": "Pengujian fungsional otomatis untuk memastikan aturan otorisasi pembatasan wilayah (scoping) saat admin memperbarui data jamaah berjalan semestinya."
+  },
+  "tests/TestCase.php": {
+    "summary": "Kelas dasar TestCase abstrak yang menginisialisasi lingkungan pengujian Laravel dan konfigurasi database testing."
+  },
+  "tests/Unit/ExampleTest.php": {
+    "summary": "Pengujian unit pengujian dasar yang memverifikasi assertion logika PHPUnit bawaan framework."
+  },
+  "vite.config.js": {
+    "summary": "Konfigurasi Vite bundler yang mengintegrasikan plugin Laravel Vite dan Vue 3 untuk kompilasi aset frontend secara instan."
+  }
+}

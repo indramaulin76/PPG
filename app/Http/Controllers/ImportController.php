@@ -143,7 +143,7 @@ class ImportController extends Controller
         $delimiter = ($delimiter === ',') ? ',' : ';';
 
         $filters = $request->only([
-            'desa_id', 'kelompok_id', 'jenis_kelamin', 'status_pernikahan',
+            'desa_id', 'kelompok_id', 'keluarga_id', 'jenis_kelamin', 'status_pernikahan',
             'kategori_usia', 'kelas_generus', 'kategori_sodaqoh', 'status_mubaligh', 'search',
         ]);
 
@@ -166,7 +166,7 @@ class ImportController extends Controller
     public function exportExcel(Request $request)
     {
         $filters = $request->only([
-            'desa_id', 'kelompok_id', 'jenis_kelamin', 'status_pernikahan',
+            'desa_id', 'kelompok_id', 'keluarga_id', 'jenis_kelamin', 'status_pernikahan',
             'kategori_usia', 'kelas_generus', 'kategori_sodaqoh', 'status_mubaligh', 'search',
         ]);
 

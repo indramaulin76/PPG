@@ -15,6 +15,7 @@ const props = defineProps({
     filters: Object,
     desas: Array,
     kelompoks: Array,
+    keluargas: Array,
     dropdowns: Object,
 });
 
@@ -23,6 +24,7 @@ const search = ref(props.filters?.search || '');
 const filterValues = ref({
     desa_id: props.filters?.desa_id || '',
     kelompok_id: props.filters?.kelompok_id || '',
+    keluarga_id: props.filters?.keluarga_id || '',
     jenis_kelamin: props.filters?.jenis_kelamin || '',
     status_pernikahan: props.filters?.status_pernikahan || '',
     kategori_usia: props.filters?.kategori_usia || '',
@@ -173,6 +175,7 @@ const getExportUrl = (format = 'csv', delimiter = 'semicolon') => {
                     v-model="filterValues"
                     :desas="desas"
                     :kelompoks="kelompoks"
+                    :keluargas="keluargas"
                     :dropdowns="dropdowns"
                     :hide-location-filters="isAdminKelompok"
                     @filter="applyFilters"

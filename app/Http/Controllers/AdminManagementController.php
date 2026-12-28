@@ -22,10 +22,11 @@ class AdminManagementController extends Controller
         // Build query based on current user's role
         $query = User::query();
 
-        if ($user->isSuperAdmin()) {
-            // Covers both Developer and Super Admin: see all admin levels (except themselves)
+        if ($user->isDeveloper()) {
             $query->whereIn('role', [User::ROLE_SUPER_ADMIN, User::ROLE_ADMIN_DESA, User::ROLE_ADMIN_KELOMPOK])
                 ->where('id', '!=', $user->id);
+        } elseif ($user->isSuperAdmin()) {
+            $query->whereIn('role', [User::ROLE_ADMIN_DESA, User::ROLE_ADMIN_KELOMPOK]);
         } elseif ($user->isAdminDesa()) {
             // Admin desa can only see admin kelompok in their desa
             $query->where('role', User::ROLE_ADMIN_KELOMPOK)
@@ -102,29 +103,18 @@ class AdminManagementController extends Controller
         $isActive = $validated['is_active'] ?? true;
         unset($validated['role'], $validated['is_active']);
 
-        // Fix desa_id validation for Super Admin - it should be null
         if ($role === User::ROLE_SUPER_ADMIN) {
             $validated['desa_id'] = null;
             $validated['kelompok_id'] = null;
         }
 
-        // Security check: Admin desa can't create admin desa
-        if ($user->isAdminDesa() && $role === User::ROLE_ADMIN_DESA) {
-            return back()->withErrors(['role' => 'Anda tidak bisa membuat Admin Desa']);
-        }
-
-        // Security check: Admin desa can only create admin kelompok in their desa
-        if ($user->isAdminDesa()) {
-            $kelompok = Kelompok::find($validated['kelompok_id']);
-            if (! $kelompok || $kelompok->desa_id !== $user->desa_id) {
+        if ($role === User::ROLE_ADMIN_DESA) {
+            $validated['kelompok_id'] = null;
+        } elseif ($role === User::ROLE_ADMIN_KELOMPOK) {
+            $kelompok = Kelompok::findOrFail($validated['kelompok_id']);
+            if ($user->isAdminDesa() && (int) $kelompok->desa_id !== (int) $user->desa_id) {
                 return back()->withErrors(['kelompok_id' => 'Anda hanya bisa mengelola admin di desa Anda']);
             }
-            $validated['desa_id'] = $user->desa_id;
-        }
-
-        // Auto-fill desa_id for admin kelompok if not set
-        if ($role === User::ROLE_ADMIN_KELOMPOK && ! isset($validated['desa_id'])) {
-            $kelompok = Kelompok::find($validated['kelompok_id']);
             $validated['desa_id'] = $kelompok->desa_id;
         }
 
@@ -150,20 +140,31 @@ class AdminManagementController extends Controller
 
         $validated = $request->validated();
 
-        // Scope guard: Admin Desa can only manage admins within their own desa.
-        // A malicious request could otherwise move a kelompok admin to another desa.
-        if ($user->isAdminDesa()) {
-            $targetDesaId = $validated['desa_id'] ?? $admin->desa_id;
-            if ($targetDesaId !== $user->desa_id) {
-                return back()->withErrors(['desa_id' => 'Anda hanya bisa mengelola admin di desa Anda']);
+        if ($admin->role === User::ROLE_ADMIN_DESA) {
+            $desaId = $validated['desa_id'] ?? $admin->desa_id;
+            if (! $desaId) {
+                return back()->withErrors(['desa_id' => 'Admin Desa harus memiliki cakupan desa']);
             }
+            $validated['desa_id'] = $desaId;
+            $validated['kelompok_id'] = null;
+        } elseif ($admin->role === User::ROLE_ADMIN_KELOMPOK) {
+            $kelompokId = $validated['kelompok_id'] ?? $admin->kelompok_id;
+            $kelompok = $kelompokId ? Kelompok::find($kelompokId) : null;
+            if (! $kelompok) {
+                return back()->withErrors(['kelompok_id' => 'Admin Kelompok harus memiliki cakupan kelompok']);
+            }
+            if ($user->isAdminDesa() && (int) $kelompok->desa_id !== (int) $user->desa_id) {
+                return back()->withErrors(['kelompok_id' => 'Anda hanya bisa mengelola admin di desa Anda']);
+            }
+            $validated['kelompok_id'] = $kelompok->id;
+            $validated['desa_id'] = $kelompok->desa_id;
+        } else {
+            $validated['desa_id'] = null;
+            $validated['kelompok_id'] = null;
+        }
 
-            if (isset($validated['kelompok_id'])) {
-                $kelompok = Kelompok::find($validated['kelompok_id']);
-                if (! $kelompok || $kelompok->desa_id !== $user->desa_id) {
-                    return back()->withErrors(['kelompok_id' => 'Anda hanya bisa mengelola admin di desa Anda']);
-                }
-            }
+        if ($user->isAdminDesa() && (int) $admin->desa_id !== (int) $user->desa_id) {
+            abort(403, 'Anda tidak bisa mengelola admin di desa lain');
         }
 
         // Extract is_active before mass assignment

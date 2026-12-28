@@ -145,7 +145,9 @@ class User extends Authenticatable
         }
 
         if ($this->isAdminDesa() && $user->isAdminKelompok()) {
-            return $user->desa_id === $this->desa_id;
+            return $user->desa_id !== null
+                && $this->desa_id !== null
+                && (int) $user->desa_id === (int) $this->desa_id;
         }
 
         return false;
