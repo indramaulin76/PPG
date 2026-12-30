@@ -78,6 +78,48 @@ npm run dev
 
 ---
 
+## Absensi Pengajian dengan RFID
+
+Halaman **Sistem Absensi RFID** hanya tersedia untuk akun Super Admin. Buat kegiatan pengajian di halaman tersebut sebelum scan. ESP32 mengirim UID melalui API; kartu yang belum dikenal akan masuk antrean pendaftaran untuk dipasangkan ke data jamaah. Scan berulang pada kegiatan yang sama tidak menggandakan kehadiran dan layar menampilkan pemberitahuan bahwa jamaah sudah absen.
+
+### Menyambungkan ESP32 pada jaringan lokal
+
+1. Migrasikan tabel absensi:
+
+   ```powershell
+   php artisan migrate
+   ```
+
+2. Buat token perangkat acak, lalu simpan nilai yang sama pada `.env` server sebagai `RFID_DEVICE_TOKEN` dan pada berkas rahasia lokal ESP32. Contoh membuat token di PowerShell:
+
+   ```powershell
+   php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
+   ```
+
+   Jangan mengirimkan token ke chat atau commit ke GitHub. Setelah mengubah `.env`, jalankan `php artisan config:clear`.
+
+3. Salin template konfigurasi ESP32:
+
+   ```powershell
+   Copy-Item ABSENSI\include\secrets.example.h ABSENSI\include\secrets.h
+   ```
+
+   Isi SSID/password Wi-Fi, token yang sama, dan `RFID_API_URL` dengan alamat IPv4 komputer server, misalnya `http://192.168.1.10:8000/api/rfid/scan`. Gunakan alamat dari `ipconfig`, bukan `localhost`; komputer dan ESP32 harus tersambung ke Wi-Fi/LAN yang sama.
+
+4. Jalankan server Laravel agar dapat dijangkau di LAN:
+
+   ```powershell
+   php artisan serve --host=0.0.0.0 --port=8000
+   ```
+
+   Jika Windows Firewall meminta izin, izinkan koneksi hanya pada jaringan privat yang dipercaya. Jangan membuka endpoint HTTP ini ke internet.
+
+5. Build dan unggah firmware melalui PlatformIO. Setelah kartu baru ditempelkan, buka halaman absensi untuk menghubungkan UID ke jamaah. Scan ulang kartu setelah pendaftaran agar kehadirannya tercatat.
+
+Berkas `ABSENSI\include\secrets.h` diabaikan Git. Jangan mengubah `.gitignore` agar berkas rahasia tersebut ikut terunggah.
+
+---
+
 ## Menjalankan Test
 
 Test suite menggunakan MySQL lokal pada database terpisah bernama `testing`; database aplikasi tidak digunakan. Buat database tersebut satu kali:

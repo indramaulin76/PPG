@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminManagementController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\JamaahController;
@@ -18,6 +19,17 @@ require __DIR__.'/auth.php';
 Route::middleware(['auth'])->group(function () {
     // Dashboard - all authenticated users
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::middleware(['super-admin'])->prefix('attendance')->name('attendance.')->group(function () {
+        Route::get('/', [AttendanceController::class, 'index'])->name('index');
+        Route::get('/display', [AttendanceController::class, 'display'])->name('display');
+        Route::get('/display-data', [AttendanceController::class, 'displayData'])->name('display-data');
+        Route::get('/jamaah-search', [AttendanceController::class, 'searchJamaah'])->name('jamaah-search');
+        Route::post('/events', [AttendanceController::class, 'storeEvent'])->name('events.store');
+        Route::put('/events/{attendanceEvent}/status', [AttendanceController::class, 'updateEventStatus'])->name('events.status');
+        Route::post('/cards/{rfidCard}/assign', [AttendanceController::class, 'assignCard'])->name('cards.assign');
+        Route::put('/cards/{rfidCard}/status', [AttendanceController::class, 'updateCardStatus'])->name('cards.status');
+    });
 
     // Jamaah bulk delete (Super Admin & Developer)
     Route::middleware(['role:super_admin,developer'])->group(function () {

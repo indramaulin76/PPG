@@ -19,7 +19,7 @@ const isActive = (routeName) => {
     return route().current(routeName) || route().current(routeName + '.*');
 };
 
-const { user, isSuperAdmin, isAdminDesa, isDeveloper } = useAuth();
+const { user, userRole, isSuperAdmin, isAdminDesa, isDeveloper } = useAuth();
 </script>
 
 <template>
@@ -129,6 +129,13 @@ const { user, isSuperAdmin, isAdminDesa, isDeveloper } = useAuth();
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                             Kelola User
+                        </Link>
+
+                        <Link v-if="userRole === 'super_admin'" :href="route('attendance.index')" :class="isActive('attendance') ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 group" @click="$emit('close')">
+                            <svg class="w-5 h-5 mr-3 transition-colors" :class="isActive('attendance') ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-500'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Sistem Absensi RFID
                         </Link>
 
                         <a v-if="globalSettings.support_whatsapp" :href="'https://wa.me/' + globalSettings.support_whatsapp + '?text=Halo, saya butuh bantuan terkait aplikasi PPG.'" target="_blank" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900 group">
